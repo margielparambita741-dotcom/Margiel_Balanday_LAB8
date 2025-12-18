@@ -1,0 +1,32 @@
+# Defines the root Query type and its fields
+type Query {
+    # Maps to allProducts() in your controller
+    allProducts: [Product]!
+    # Maps to productById(id)
+    productById(id: ID!): Product
+}
+
+# Defines the root Mutation type and its fields
+type Mutation {
+    # Maps to createProduct(name, price)
+    createProduct(name: String!, price: Float!): Product!
+    # Maps to updateProduct(id, name, price)
+    updateProduct(id: ID!, name: String, price: Float): Product
+    # Maps to deleteProduct(id)
+    deleteProduct(id: ID!): Boolean
+}
+
+# Defines the Product type (must match your Java Product class)
+type Product {
+    id: ID!
+    name: String!
+    price: Float!
+}
+
+mutation AddNewProduct($name: String!, $price: Float!) {
+  createProduct(name: $name, price: $price) {
+    id
+    name
+    price
+  }
+}
